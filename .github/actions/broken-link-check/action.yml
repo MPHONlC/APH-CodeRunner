@@ -76,6 +76,10 @@ runs:
       with:
         args: >
           --no-progress
+          --timeout 60
+          --max-retries 5
+          --retry-wait-time 10
+          --max-concurrency 8
           --verbose
           --remap '^(.+?)(\[/[A-Za-z]+\])+$ $1'
           --exclude '${{ inputs.exclude }}'
