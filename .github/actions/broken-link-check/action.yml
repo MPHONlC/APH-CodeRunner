@@ -9,7 +9,7 @@ inputs:
   exclude:
     description: 'Regex of URLs to exclude from checking - default skips esoui.com, its wiki, uesp.net, the ESO forums, eso-hub.com and winehq.org, which reject automated requests with a 403'
     required: false
-    default: 'https://((www|wiki)\.esoui\.com|([a-z0-9-]+\.)?uesp\.net|forums\.elderscrollsonline\.com|(www\.)?eso-hub\.com|(www\.)?winehq\.org)'
+    default: 'https://((www|wiki)\.esoui\.com|([a-z0-9-]+\.)?uesp\.net|forums\.elderscrollsonline\.com|(www\.)?eso-hub\.com|(www\.)?winehq\.org|([a-z0-9-]+\.)?postimg\.cc)'
   github_token:
     description: 'GitHub token to raise the rate limit on github.com links - leave blank to skip'
     required: false
