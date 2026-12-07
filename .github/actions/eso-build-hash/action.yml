@@ -1,0 +1,37 @@
+name: "MPHONlC's ESO Build Hash"
+description: 'Writes BuildHash.lua: the SHA-256 of every file the release zip ships and one hash over them, for LibAPH.'
+
+inputs:
+  addon_name:
+    description: 'Add-on folder name, as the manifest is named'
+    required: true
+  exclude_from:
+    description: 'Exclude list the PC zip uses'
+    required: false
+    default: '.build-ignore'
+  output_file:
+    description: 'Lua file written at the repository root and shipped in the zip'
+    required: false
+    default: 'BuildHash.lua'
+
+outputs:
+  hash:
+    description: 'SHA-256 over the file list'
+    value: ${{ steps.hash.outputs.hash }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Hash the files the zip ships
+      id: hash
+      shell: bash
+      env:
+        ADDON: ${{ inputs.addon_name }}
+        EXCLUDE: ${{ inputs.exclude_from }}
+        OUT: ${{ inputs.output_file }}
+        SCRIPT: ${{ github.action_path }}/build_hash.py
+      run: |
+        STAGE="$(mktemp -d)/$ADDON"
+        mkdir -p "$STAGE"
+        rsync -a --exclude-from="$EXCLUDE" --exclude='.*' --exclude='__*' ./ "$STAGE/"
+        python3 "$SCRIPT" --stage "$STAGE" "$ADDON" "$OUT"
