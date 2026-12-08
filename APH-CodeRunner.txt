@@ -1,8 +1,8 @@
 ## Title: |c9CD04CAPH-CodeRunner|r
 ## Author: |ca500f3A|r|cb400e6P|r|cc300daH|r|cd200cdO|r|ce100c1NlC|r
 ## APIVersion: 101051 101052
-## AddOnVersion: 26112504
-## Version: 2026.11.25.04.17
+## AddOnVersion: 26120822
+## Version: 2026.12.08.22.31
 ## Description: |cfa9c1bAn in-game Lua code editor and runner.|r |cCCFF00Usage: /coderunner|r
 ## DependsOn: LibAPH>=26120822
 ## OptionalDependsOn: LibCompression

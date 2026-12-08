@@ -1,4 +1,4 @@
-### Version 2026.11.25.04.17 <sub>*(11/25/2026)*</sub>
+### Version 2026.12.08.22.31 <sub>*(12/08/2026)*</sub>
 
 #### Technical Style & Logic
 * The window uses a plain scene fragment, so it can't pass add-on taint to the next
