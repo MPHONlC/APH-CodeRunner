@@ -21,7 +21,7 @@ on:
         default: false
 
 env:
-  AUTO_RELEASE_ENABLED: 'false'
+  AUTO_RELEASE_ENABLED: 'true'
   AUTO_RELEASE_DRY_RUN: 'false'
 
 permissions:
