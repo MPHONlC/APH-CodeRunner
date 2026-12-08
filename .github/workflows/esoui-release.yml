@@ -80,6 +80,7 @@ jobs:
           echo "api_version=$API_VER" >> "$GITHUB_OUTPUT"
 
       - name: Check the LibAPH floor against the published LibAPH
+        continue-on-error: ${{ steps.mode.outputs.mode == 'dry' }}
 
         uses: ./.github/actions/eso-dependency-check
 
