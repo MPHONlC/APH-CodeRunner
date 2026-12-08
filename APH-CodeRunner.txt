@@ -4,7 +4,7 @@
 ## AddOnVersion: 26120901
 ## Version: 2026.12.09.01.04
 ## Description: |cfa9c1bAn in-game Lua code editor and runner.|r |cCCFF00Usage: /coderunner|r
-## DependsOn: LibAPH>=26120823
+## DependsOn: LibAPH>=26120901
 ## OptionalDependsOn: LibCompression
 ## SavedVariables: APHCodeRunner_SV
 
