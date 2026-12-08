@@ -388,7 +388,7 @@ local function Manifest(folder)
 	for line in handle:lines() do
 		line = line:gsub("^\239\187\191", ""):gsub("%s+$", "")
 		local vars = line:match("^##%s*SavedVariables%w*:%s*(.+)$")
-		if vars then for name in vars:gmatch("%S+") do saved[name] = true end end
+		if vars then for var in vars:gmatch("%S+") do saved[var] = true end end
 		local file = line:match("^([^#;].-%.lua)$")
 		if file then
 			local path = dir .. file:gsub("%$%(language%)", "en"):gsub("\\", "/")
