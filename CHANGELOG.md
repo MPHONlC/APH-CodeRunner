@@ -1,4 +1,4 @@
-### Version 2026.12.08.22.31 [ December 8th 2026 ]
+### Version 2026.12.09.01.04 [ December 9th 2026 ]
 *   **Technical Style & Logic:**
     *   The window uses a plain scene fragment, so it can't pass add-on taint to the next screen.
     *   Fonts follow gamepad mode on PC. (console only before)
