@@ -41,9 +41,9 @@ def libraries_for(docs):
     return DEFAULT_LIBRARIES.split(",")
 
 
-def top_bbcode(text):
+def top_bbcode(text, start=None):
     lines = text.splitlines(keepends=True)
-    starts = [i for i, line in enumerate(lines) if line.startswith(ENTRY_START)]
+    starts = [i for i, line in enumerate(lines) if line.startswith(start or ENTRY_START)]
     if not starts:
         return ""
     end = starts[1] if len(starts) > 1 else len(lines)

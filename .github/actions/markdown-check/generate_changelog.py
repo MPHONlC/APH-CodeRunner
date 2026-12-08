@@ -393,6 +393,27 @@ def esoui_ascii(text):
         out.append(ch)
     return "".join(out)
 
+def all_versions(md_text):
+    seen = []
+    for line in md_text.splitlines():
+        header = read_header(line)
+        if header and header[1] and header[0] not in seen:
+            seen.append(header[0])
+    return seen
+
+
+def write_full(path, entries, marker):
+    try:
+        with open(path) as f:
+            existing = f.read()
+    except FileNotFoundError:
+        existing = ''
+    i = existing.find(marker)
+    header = existing[:i] if i > 0 else ''
+    with open(path, 'w') as f:
+        f.write(header + '\n'.join(esoui_ascii(e).rstrip('\n') + '\n' for e in entries))
+
+
 def write_bbcode_entry(path, new_entry):
     new_entry = esoui_ascii(new_entry)
     try:
@@ -452,8 +473,9 @@ def main():
         print(entry, end='')
         print()
         if args.out_bbcode:
-            write_bbcode_entry(args.out_bbcode, entry)
-            print(f'Wrote (prepended) to {args.out_bbcode}')
+            entries = [format_bbcode(v, *parse_changelog_md(md_text, v), args.library, terms) for v in all_versions(md_text)]
+            write_full(args.out_bbcode, entries, '[b][COLOR="Orange"]Version ')
+            print(f'Wrote every version to {args.out_bbcode}')
     if args.format in ('github', 'all'):
         entry = format_github(args.version, date, sections, args.library, terms)
         print('--- GitHub (kbd-markdown) ---')
