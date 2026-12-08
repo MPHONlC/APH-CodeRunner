@@ -120,9 +120,20 @@ jobs:
         with:
           files: 'README_BBCODE.txt CHANGELOG_BBCODE.txt'
 
+      - name: Look up the add-on ID
+        id: addon_check
+        if: steps.mode.outputs.mode == 'dry'
+        run: |
+          ID=$(awk '/^ *id: dry_run_step *$/{f=1} f && /^ *addon_id:/{sub(/.*addon_id: */,""); gsub(/["\047 ]/,""); print; exit}' .github/workflows/esoui-release.yml)
+          case "$ID" in *env.ESOUI_ID*) ID="$ESOUI_ID" ;; esac
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          if [ -z "$ID" ]; then
+            echo "::notice title=No ESOUI ID yet::The test upload is skipped in this dry run; every other release step still runs. Fill in the ID (block 18) before a real release."
+          fi
+
       - name: Test upload to ESOUI (dry run)
         id: dry_run_step
-        if: steps.mode.outputs.mode == 'dry'
+        if: steps.mode.outputs.mode == 'dry' && steps.addon_check.outputs.id != ''
         uses: m00nyONE/esoui-upload@main
         with:
           api_key: ${{ secrets.ESOUI_API_KEY }}
@@ -137,7 +148,10 @@ jobs:
         if: always() && steps.mode.outputs.mode == 'dry'
         run: |
           STATUS="${{ steps.dry_run_step.outcome }}"
-          if [ "$STATUS" == "success" ]; then
+          if [ "$STATUS" == "skipped" ]; then
+            TITLE="ESOUI Dry Run Complete (no ID yet)"
+            DETAIL=" No ESOUI add-on ID is set yet, so the test upload was skipped; every step before it passed. Fill in the ID (block 18) before a real release."
+          elif [ "$STATUS" == "success" ]; then
             TITLE="ESOUI Dry Run Complete"
             DETAIL=""
           else
