@@ -4,7 +4,7 @@
 
 *An in-game Lua code editor and runner.*
 
-![Version](https://img.shields.io/badge/version-2026.12.09.01.04-9CD04C?style=flat-square)
+![Version](https://img.shields.io/badge/version-2026.10.18.01.41-9CD04C?style=flat-square)
 ![ESO API](https://img.shields.io/badge/ESO%20API-101051%20%7C%20101052-00FFFF?style=flat-square)
 ![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-fa9c1b?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-PC-FF69B4?style=flat-square)
@@ -26,7 +26,16 @@ Requires **[LibAPH](https://www.esoui.com/downloads/info4917-LibAPH.html)** (sha
 - **Sandbox:** globals, events, update loops, delayed calls, callbacks, slash commands and windows a run creates are tracked, and its hooks go quiet once it stops. **Stop** ends the last run, **Terminate All** ends every run, and both reload the UI.
 - **Throwaway SavedVariables:** ZO_SavedVars calls and the SavedVariables names you type get tables of their own, and the **SavedVars** window shows them as they change, with search.
 - **Errors:** the **Errors** window collects them with a count on its button, and a failed run jumps to the failing line. Untick **Chat Logs** to keep them out of chat. **Errors**, **Problems** and **Debug** open under the **SavedVars** window, or beside the editor and follow it when it moves; when more than one is open they share one spot, and the button in the title bar swaps them.
-- **Live checks:** tick **Live checks** in the **Problems** window and your boxes are checked as you type, with my custom rule ids and advice from esoui best practices: syntax, globals, pcall, existence checks, aliases, unfiltered events, calls to names that exist nowhere and debug output. Line numbers turn red, amber or blue; hover one to read it, or click a row in **Problems** to go to its line. Off by default.
+- **Live checks:** tick **Live checks** in the **Problems** window and your boxes are checked as you type, with my custom rule ids and advice from esoui best practices. Line numbers turn red, amber or blue; hover one to read it, or click a row in **Problems** to go to its line. Off by default.
+  - Lua syntax errors
+  - Global variable and function pollution
+  - Defensive `pcall` that might hide errors
+  - Existence checks on documented game globals
+  - A local alias that exists while the global is still used
+  - High-frequency events registered without `AddFilterForEvent`
+  - Calls to functions that exist nowhere
+  - Leftover debug output
+  - Globals read as nil while your code runs
 - **Debug:** three tabs. **Output** lists what `d()` and `df()` print from your runs, up to 500 lines, with each run's start; untick **Also in chat** to keep chat quiet. **Watch** reads names or expressions you add, such as `MyAddon.settings` or `#MyAddon.list`, every second from the newest run, and they stay for next time. **Stack** shows the call stack of each error, the failing line first; click a line from your boxes to go to it, and **Older** and **Newer** step through the errors.
 - **Editor:** line numbers, Undo and Redo per box, search with Enter and Shift+Enter, font size, and suggestions from the game's names and the open file as you type. Tab or a click takes one.
 - **Show in menus:** keeps the editor open while menus are up.

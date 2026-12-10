@@ -19,7 +19,18 @@ This addon requires:
 [*] [b]Sandbox:[/b] globals, events, update loops, delayed calls, callbacks, slash commands and windows a run creates are tracked, and its hooks go quiet once it stops. [b]Stop[/b] ends the last run, [b]Terminate All[/b] ends every run, and both reload the UI.
 [*] [b]Throwaway SavedVariables:[/b] ZO_SavedVars calls and the SavedVariables names you type get tables of their own, and the [b]SavedVars[/b] window shows them as they change, with search.
 [*] [b]Errors:[/b] the [b]Errors[/b] window collects them with a count on its button, and a failed run jumps to the failing line. Untick [b]Chat Logs[/b] to keep them out of chat. [b]Errors[/b], [b]Problems[/b] and [b]Debug[/b] open under the [b]SavedVars[/b] window, or beside the editor and follow it when it moves; when more than one is open they share one spot, and the button in the title bar swaps them.
-[*] [b]Live checks:[/b] tick [b]Live checks[/b] in the [b]Problems[/b] window and your boxes are checked as you type, with my custom rule ids and advice from esoui best practices: syntax, globals, pcall, existence checks, aliases, unfiltered events, calls to names that exist nowhere and debug output. Line numbers turn red, amber or blue; hover one to read it, or click a row in [b]Problems[/b] to go to its line. Off by default.
+[*] [b]Live checks:[/b] tick [b]Live checks[/b] in the [b]Problems[/b] window and your boxes are checked as you type, with my custom rule ids and advice from esoui best practices. Line numbers turn red, amber or blue; hover one to read it, or click a row in [b]Problems[/b] to go to its line. Off by default.
+[LIST]
+[*] Lua syntax errors
+[*] Global variable and function pollution
+[*] Defensive [color=#00FFFF]pcall[/color] that might hide errors
+[*] Existence checks on documented game globals
+[*] A local alias that exists while the global is still used
+[*] High-frequency events registered without [color=#00FFFF]AddFilterForEvent[/color]
+[*] Calls to functions that exist nowhere
+[*] Leftover debug output
+[*] Globals read as nil while your code runs
+[/LIST]
 [*] [b]Debug:[/b] three tabs. [b]Output[/b] lists what [color=#00FFFF]d()[/color] and [color=#00FFFF]df()[/color] print from your runs, up to 500 lines, with each run's start; untick [b]Also in chat[/b] to keep chat quiet. [b]Watch[/b] reads names or expressions you add, such as [color=#00FFFF]MyAddon.settings[/color] or [color=#00FFFF]#MyAddon.list[/color], every second from the newest run, and they stay for next time. [b]Stack[/b] shows the call stack of each error, the failing line first; click a line from your boxes to go to it, and [b]Older[/b] and [b]Newer[/b] step through the errors.
 [*] [b]Editor:[/b] line numbers, Undo and Redo per box, search with Enter and Shift+Enter, font size, and suggestions from the game's names and the open file as you type. Tab or a click takes one.
 [*] [b]Show in menus:[/b] keeps the editor open while menus are up.
