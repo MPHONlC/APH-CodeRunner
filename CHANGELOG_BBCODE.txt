@@ -1,0 +1,17 @@
+[b][COLOR="Orange"]Version 2026.10.20.03.37[/COLOR]: [COLOR="Gray"][i](10/20/2026)[/i][/COLOR][/b]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Technical Style & Logic:[/COLOR][/b][/SIZE]
+[LIST]
+[*] The window uses a plain scene fragment, so it can't pass add-on taint to the next screen.
+[*] Fonts follow gamepad mode on [COLOR="#FF69B4"]PC[/COLOR]. [COLOR="Gray"][i]([COLOR="#FF69B4"]console[/COLOR] only before)[/i][/COLOR]
+[*] Errors from the add-on's own window show under Errors, first line in chat when Chat Logs is on.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] an [COLOR="#FF6347"]error when the name before a[/COLOR] . or : in the editor is a private game function.
+[*] Code that reads a private game function gets the game's error at its own line.
+[*] An error in a run's stop function shows under Errors now, instead of being dropped.
+[/LIST]
+
+[b][COLOR="Orange"]Version 2026.10.18.01.41[/COLOR]: [COLOR="Gray"][i](10/18/2026)[/i][/COLOR][/b]
+
+[LIST]
+[*] Initial public release.
+[/LIST]

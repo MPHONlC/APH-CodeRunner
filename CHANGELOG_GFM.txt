@@ -1,0 +1,11 @@
+### Version 2026.10.20.03.37 <sub>*(10/20/2026)*</sub>
+
+#### Technical Style & Logic
+* The window uses a plain scene fragment, so it can't pass add-on taint to the next
+  screen.
+* Fonts follow gamepad mode on PC. (console only before)
+* Errors from the add-on's own window show under Errors, first line in chat when Chat Logs
+  is on.
+* Fixed an error when the name before a . or : in the editor is a private game function.
+* Code that reads a private game function gets the game's error at its own line.
+* An error in a run's stop function shows under Errors now, instead of being dropped.

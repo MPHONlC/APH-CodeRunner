@@ -1,0 +1,79 @@
+name: "\u2705 APH-CodeRunner Test Checklist (PC)"
+description: Run through APH-CodeRunner's PC test checklist and report results
+title: '[TEST][PC] '
+labels:
+- testing
+assignees:
+- MPHONlC
+body:
+- type: markdown
+  attributes:
+    value: Thanks for testing **APH-CodeRunner** on PC! Check off everything you actually tested and confirmed working. Anything broken or partly working, describe it in the notes field at the end instead of checking it off.
+- type: input
+  id: version
+  attributes:
+    label: Add-on version
+    placeholder: e.g. 2026.09.29.21.48
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+    - PC (NA)
+    - PC (EU)
+    - PC (PTS)
+  validations:
+    required: true
+- type: checkboxes
+  id: pc_tests
+  attributes:
+    label: PC tests confirmed working
+    options:
+    - label: 'Open and close: Type /coderunner twice.'
+    - label: 'Files: Press Add twice, type into each box, move one with Up and Down, untick one, then Remove one.'
+    - label: 'Run All: Paste a small add-on (a print on ADD_ON_LOADED and on PLAYER_ACTIVATED) and press Run All.'
+    - label: 'Unticked file: Untick a box that would error, then Run All.'
+    - label: 'Long file: Paste a file longer than one box into two boxes with the same name, then Run All.'
+    - label: 'Saved tables: Fill in the add-on name and a SavedVariables name, run code that writes to it, then /reloadui.'
+    - label: 'Stop: Run code that registers an event and a slash command, then press Stop.'
+    - label: 'Terminate All: Start two runs, then press Terminate All.'
+    - label: 'Errors: Run a box with a syntax error, then one with a runtime error.'
+    - label: 'Clear errors: In the Errors window press Clear.'
+    - label: 'SavedVariables viewer: Open the viewer and search for a key.'
+    - label: 'Undo: Type, then press Undo, in two different files.'
+    - label: 'Suggestions: Type the start of a game function name, then press Tab; type a name followed by a dot.'
+    - label: 'Font: Pick another font in the font dropdown.'
+    - label: 'PC gamepad fonts: In gamepad mode open the window and run code with an error in it. Turn gamepad mode off and run it again.'
+    - label: 'Search: Search for a word that appears in two files.'
+    - label: 'Show in menus: Turn on Show in menus, open the inventory, then turn it off.'
+    - label: 'Screen changes with the window up: In gamepad mode with the window showing, open and close the inventory, the map, the guild screen and the main menu a few times, then do the same on keyboard.'
+    - label: 'Chat Logs: Untick Chat Logs in the editor''s header, then Run All a box with an error. Tick it again and run it once more.'
+    - label: 'Compression: Tick Compression under the file list, then /reloadui. Open and close the editor, open it again and untick Compression.'
+    - label: 'Compression method: With Compression ticked, pick LZW in the box next to it, then pick LZSS. Untick Compression.'
+    - label: 'Without LibCompression: Untick Compression, then disable LibCompression and /reloadui. Open the editor, type into a box, /reloadui and open it again.'
+    - label: 'Packed files without LibCompression: Turn LibCompression on and /reloadui. Tick Compression, /reloadui, then open and close the editor. Disable LibCompression, /reloadui and open the editor. Turn LibCompression on again and /reloadui.'
+    - label: 'Line numbers: Type past the bottom of a box and scroll.'
+    - label: 'Missing LibAPH: Disable LibAPH and reload.'
+    - label: 'Live checks: Press Problems, hover Live checks and tick it. In an empty box type: Leaked = 5, then on the next lines NoSuchFunction() and local x =. Wait a second, then fix the last line to local x = 1.'
+    - label: 'Live check hover and jump: With Live checks on, hover a marked line number, then hover and click a row in the Problems window. Scroll the box and hover again.'
+    - label: 'Live checks off: Untick Live checks, then close the editor and open it again.'
+    - label: 'Names per file: Add two boxes. Give the first add-on name A and SavedVariables name A_Saved, give the second add-on name B, then click between the two boxes.'
+    - label: '/script boxes: Select a box with only /script lines in it and hover the add-on name box. Then type EVENT_ADD_ON_LOADED into its code.'
+    - label: 'Run All with two add-ons: Give two boxes different add-on names, each with a print on EVENT_ADD_ON_LOADED, and press Run All.'
+    - label: 'Long script: Paste the four lines of Long-Script-Test.txt into one box and press Run All. The first line is 1108 characters, longer than the chat box takes.'
+    - label: 'Errors and Problems spot: Open SavedVars, then Errors, then Problems. Press the button in the Problems title bar. Close SavedVars, open Errors again, then drag the editor.'
+    - label: 'Load add-on: In APH-On Audit''s Files tab send an add-on to APH-CodeRunner, /reloadui, open the editor and press Load add-on.'
+    - label: 'Text fits: Make the editor as narrow as it goes, pick the largest font, and look at the empty name boxes, the status line and the SavedVars, Errors and Debug windows.'
+    - label: 'Debug Output: In an empty box type d("hello") and on the next line d({ a = 1 }), press Run All and press Debug. Untick Also in chat, press Run All again, then press Clear.'
+    - label: 'Debug Watch: In an empty box type MyWatch = { 1, 2 } and press Run All. In Debug pick Watch, type MyWatch and press Enter, then add #MyWatch and 1 +. Hover the MyWatch row, /reloadui, open Debug again, then press the X on one row.'
+    - label: 'Watches across runs: Make three boxes, each with its own Add-on name. Box A: MyState = { ticks = 3 } and Shared = 1. Box B: Shared = 2. Box C: anything with a syntax error, such as an extra end. Press Run All, then in Debug > Watch add MyState.ticks and Shared.'
+    - label: 'Watch error row: Add a watch that can''t be read, such as MyState.missing.field.'
+    - label: 'Debug Stack: In an empty box type four lines: local function Inner(t) return t.x.y end, then SLASH_COMMANDS["/crboom"] = function(), then local v = Inner({}) return v, then end. Press Run All, type /crboom in chat twice, open Debug, pick Stack and click the first line.'
+- type: textarea
+  id: notes
+  attributes:
+    label: Anything broken, partly working, or not tested
+    description: 'One line per issue: which test, what happened instead of Expected.'
+    placeholder: 'e.g. PC-L-04 Bug report: popup opened but API version line was blank'
