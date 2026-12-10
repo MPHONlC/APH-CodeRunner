@@ -33,5 +33,9 @@ runs:
       run: |
         STAGE="$(mktemp -d)/$ADDON"
         mkdir -p "$STAGE"
-        rsync -a --exclude-from="$EXCLUDE" --exclude='.*' --exclude='__*' ./ "$STAGE/"
+        if [ -f .github/scripts/build_zip.py ]; then
+          python3 .github/scripts/build_zip.py ./ "$STAGE" > /dev/null
+        else
+          rsync -a --exclude-from="$EXCLUDE" --exclude='.*' --exclude='__*' ./ "$STAGE/"
+        fi
         python3 "$SCRIPT" --stage "$STAGE" "$ADDON" "$OUT"
